@@ -29,6 +29,10 @@ entirely with Kiro's spec-driven workflow: the product, tech, and structure
 steering files plus the full requirements/design/tasks spec live in the
 `/.kiro` folder at the root of this repo.
 
+## Links
+- Repo: https://github.com/muhammadridho2301216-del/haunted-gallery
+- Live demo: http://212.2.249.185:3101/ (VPS Civo blender-wok, systemd `haunted-gallery`, port 3101 — verified 200 from outside on / and /gallery)
+
 ## Built with
 Next.js, TypeScript, Tailwind CSS, Kiro (specs + steering), Vercel.
 
