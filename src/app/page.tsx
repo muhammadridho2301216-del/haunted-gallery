@@ -83,7 +83,7 @@ export default function Home() {
           aria-hidden
           className="absolute inset-x-0 bottom-6 z-20 flex flex-col items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-bone/60"
         >
-          <span>Descend into the crypt</span>
+          <span className="hidden sm:block">Descend into the crypt</span>
           <span className="animate-bounce text-base">⌄</span>
         </div>
       </section>
