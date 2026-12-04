@@ -21,11 +21,11 @@ export default function GhostEasterEgg() {
 
   return (
     <>
-      <div className="fixed right-4 top-4 z-40 flex items-center gap-2">
+      <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2 sm:bottom-auto sm:top-20">
         <button
           onClick={() => setClicks((c) => c + 1)}
           aria-label="The moon. It watches you."
-          className="text-3xl transition hover:scale-110"
+          className="text-3xl drop-shadow-[0_0_14px_rgba(245,243,255,0.45)] transition hover:scale-110 active:scale-95"
         >
           🌕
         </button>
@@ -33,7 +33,7 @@ export default function GhostEasterEgg() {
           onClick={() => setEnabled((v) => !v)}
           aria-pressed={!enabled}
           title={enabled ? "Disable ghost visits" : "Enable ghost visits"}
-          className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-bone/80 hover:bg-white/20"
+          className="glass-panel-strong rounded-full px-2.5 py-1 text-xs font-medium text-bone/85 transition hover:border-[var(--border-focus)]"
         >
           👻 {enabled ? "on" : "off"}
         </button>
@@ -43,7 +43,7 @@ export default function GhostEasterEgg() {
         <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center" role="status">
           <div className="animate-ghostin text-center">
             <div className="text-[10rem] leading-none drop-shadow-[0_0_40px_rgba(245,243,255,0.6)]">👻</div>
-            <div className="font-display text-3xl tracking-widest text-ghost">BOO!</div>
+            <div className="font-heading text-3xl font-extrabold tracking-[0.3em] text-ghost">BOO!</div>
           </div>
         </div>
       )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SectionHeading from "./SectionHeading";
 
 type Entry = { name: string; message: string; ts: number };
 
@@ -40,41 +41,57 @@ export default function GuestBook() {
   }
 
   return (
-    <section className="mx-auto mt-16 max-w-3xl px-4 pb-24">
-      <h2 className="text-center font-display text-3xl tracking-wide text-ghost">Book of the Dead</h2>
-      <p className="mt-2 text-center text-sm text-bone/60">Sign before you leave... if you leave.</p>
+    <section id="guest-book" className="mx-auto mt-10 max-w-3xl scroll-mt-28 px-4 pb-24 sm:px-6">
+      <SectionHeading
+        index="04"
+        eyebrow="Guest Book · Book of the Dead"
+        title="Sign the Crypt Wall"
+        sub="Carve your name into the wall before you leave... if you leave."
+      />
 
-      <form onSubmit={submit} className="mt-6 rounded-2xl border border-amber-100/20 bg-[#241b12] p-5 shadow-inner">
+      <form onSubmit={submit} className="glass-panel mt-8 rounded-3xl p-5 sm:p-6">
         <div className="grid gap-3 sm:grid-cols-[1fr_2fr]">
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="rounded-lg bg-black/30 px-3 py-2 text-sm outline-none ring-pumpkin/50 placeholder:text-bone/40 focus:ring-2"
+            aria-label="Your name"
+            className="field"
           />
           <input
             value={message}
             onChange={(e) => setMessage(e.target.value.slice(0, 140))}
             placeholder="A message from beyond (max 140 chars)"
-            className="rounded-lg bg-black/30 px-3 py-2 text-sm outline-none ring-pumpkin/50 placeholder:text-bone/40 focus:ring-2"
+            aria-label="Your message"
+            className="field"
           />
         </div>
-        {hint && <p className="mt-2 text-sm text-pumpkin">{hint}</p>}
-        <button className="mt-4 w-full rounded-full bg-pumpkin px-4 py-2 text-sm font-semibold text-crypt hover:brightness-110 sm:w-auto">
-          Sign the book
-        </button>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <button className="rounded-full bg-pumpkin px-6 py-2.5 text-sm font-bold text-crypt shadow-glow transition hover:bg-pumpkinhover active:scale-95">
+            Sign the book
+          </button>
+          {hint && <p className="text-sm font-medium text-pumpkin">{hint}</p>}
+          <span className="ml-auto text-xs tabular-nums text-faint">{message.length}/140</span>
+        </div>
       </form>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+      <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
         {entries.map((en, i) => (
-          <article key={en.ts + "-" + i} className="rotate-[-0.5deg] rounded-lg bg-[#efe3c8] p-4 text-[#2b2118] shadow">
-            <div className="font-display text-lg tracking-wide">{en.name}</div>
-            <p className="mt-1 text-sm">{en.message || "…"}</p>
-            <time className="mt-2 block text-xs opacity-60">{new Date(en.ts).toLocaleString()}</time>
+          <article
+            key={en.ts + "-" + i}
+            className={`rounded-2xl bg-[#efe3c8] p-4 text-[#2b2118] shadow-card transition duration-300 hover:rotate-0 ${
+              i % 2 === 0 ? "-rotate-[0.6deg]" : "rotate-[0.6deg]"
+            }`}
+          >
+            <div className="font-heading text-base font-extrabold tracking-tight">{en.name}</div>
+            <p className="mt-1 text-sm leading-relaxed">{en.message || "…"}</p>
+            <time className="mt-2.5 block text-xs opacity-60">{new Date(en.ts).toLocaleString()}</time>
           </article>
         ))}
         {entries.length === 0 && (
-          <p className="text-center text-sm text-bone/50 sm:col-span-2">No souls have signed yet. Be the first.</p>
+          <p className="glass-panel rounded-2xl px-4 py-8 text-center text-sm text-sub sm:col-span-2">
+            No souls have signed yet. Be the first — the book is hungry.
+          </p>
         )}
       </div>
     </section>
